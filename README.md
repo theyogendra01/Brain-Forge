@@ -1,70 +1,175 @@
-# Getting Started with Create React App
+# Brain Forge - Interactive Quiz Application
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modern, responsive quiz application built with React that features dynamic question loading, AI-powered explanations, and a beautiful user interface with light/dark mode support.
+
+## Features
+
+- 🎯 **Dynamic Quiz Questions**: Fetches questions from Open Trivia Database API
+- 🌙 **Dark/Light Mode**: Toggle between professional themes
+- ⏱️ **Timer System**: 30-second countdown for each question
+- 🤖 **AI Explanations**: Get detailed explanations using Gemini API
+- 📱 **Responsive Design**: Works seamlessly on all devices
+- 🎨 **Beautiful UI**: Modern design with smooth animations
+- 📊 **Results Tracking**: Detailed performance analysis and sharing
+- 🔄 **Fallback System**: Built-in questions when API is unavailable
+
+## Tech Stack
+
+- **Frontend**: React 18 with Hooks
+- **Styling**: Tailwind CSS with custom CSS
+- **API**: Open Trivia Database + Gemini AI
+- **Icons**: Font Awesome
+- **Fonts**: Google Fonts (Inter)
+
+## Prerequisites
+
+- Node.js (version 14 or higher)
+- npm or yarn
+- Gemini API key (optional, for AI explanations)
+
+## Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd brain-forge
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Set up environment variables** (optional)
+   Create a `.env` file in the root directory:
+   ```env
+   REACT_APP_GEMINI_API_KEY=your_gemini_api_key_here
+   ```
+
+4. **Start the development server**
+   ```bash
+   npm start
+   ```
+
+5. **Open your browser**
+   Navigate to `http://localhost:3000`
+
+## Usage
+
+1. **Select Category**: Choose from various quiz categories or select "Any Category"
+2. **Start Quiz**: Click "Start Quiz" to begin
+3. **Answer Questions**: You have 30 seconds per question
+4. **Get Explanations**: Click "Explain Answer" for AI-powered insights
+5. **View Results**: See your score and personalized feedback
+6. **Share Results**: Copy your results to clipboard
+
+## Deployment to GitHub Pages
+
+1. **Create a GitHub repository**
+   - Create a new repository on GitHub
+   - Initialize it with a README if you haven't already created one
+
+2. **Update package.json**
+   - Change the homepage field in package.json:
+     ```json
+     "homepage": "https://YOUR_GITHUB_USERNAME.github.io/REPOSITORY_NAME",
+     ```
+   - Replace YOUR_GITHUB_USERNAME with your actual GitHub username
+   - Replace REPOSITORY_NAME with your repository name
+
+3. **Push your code to GitHub**
+   ```bash
+   git init
+   git add .
+   git commit -m "Initial commit"
+   git branch -M main
+   git remote add origin https://github.com/YOUR_GITHUB_USERNAME/REPOSITORY_NAME.git
+   git push -u origin main
+   ```
+
+4. **Deploy to GitHub Pages**
+   ```bash
+   npm run deploy
+   ```
+
+5. **Access your deployed app**
+   - Your app will be available at: https://YOUR_GITHUB_USERNAME.github.io/REPOSITORY_NAME
+
+## Project Structure
+
+```
+src/
+├── components/          # React components
+│   ├── HomeScreen.js   # Landing page with category selection
+│   ├── Quiz.js         # Main quiz interface
+│   └── ResultsScreen.js # Results and feedback display
+├── data/               # Static data and configurations
+│   ├── categories.js   # Quiz categories and fallback questions
+│   └── backgrounds.js  # Background images for quiz
+├── utils/              # Utility functions
+│   ├── api.js         # API calls and external services
+│   └── helpers.js     # Helper functions
+├── App.js             # Main application component
+├── index.js           # Application entry point
+└── index.css          # Global styles and themes
+```
+
+## API Configuration
+
+### Open Trivia Database
+- **Endpoint**: `https://opentdb.com/api.php`
+- **Usage**: Automatically fetches questions based on selected category
+- **Fallback**: Built-in questions when API is unavailable
+
+### Gemini AI (Optional)
+- **Purpose**: Provides intelligent explanations for quiz answers
+- **Setup**: Add your API key to `.env` file
+- **Fallback**: Graceful degradation when API is unavailable
+
+## Customization
+
+### Adding New Categories
+Edit `src/data/categories.js` to add new quiz categories:
+```javascript
+{ id: 999, name: "Your Category" }
+```
+
+### Modifying Fallback Questions
+Update the `fallbackQuestions` array in `src/data/categories.js`
+
+### Changing Background Images
+Modify the `BACKGROUND_IMAGES` array in `src/data/backgrounds.js`
 
 ## Available Scripts
 
-In the project directory, you can run:
+- `npm start` - Start development server
+- `npm build` - Build for production
+- `npm test` - Run test suite
+- `npm eject` - Eject from Create React App
 
-### `npm start`
+## Browser Support
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- Chrome (recommended)
+- Firefox
+- Safari
+- Edge
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Contributing
 
-### `npm test`
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Test thoroughly
+5. Submit a pull request
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## License
 
-### `npm run build`
+This project is licensed under the MIT License.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Support
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+For questions or issues, please open an issue on GitHub or contact the development team.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+---
 
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+**Note**: The Gemini API integration is optional. The application will work without it, but AI explanations will not be available.
