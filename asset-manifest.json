@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/viswas/static/css/main.b220c54c.css",
+    "main.js": "/viswas/static/js/main.1ad9b7de.js",
+    "index.html": "/viswas/index.html",
+    "main.b220c54c.css.map": "/viswas/static/css/main.b220c54c.css.map",
+    "main.1ad9b7de.js.map": "/viswas/static/js/main.1ad9b7de.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.b220c54c.css",
+    "static/js/main.1ad9b7de.js"
+  ]
+}
